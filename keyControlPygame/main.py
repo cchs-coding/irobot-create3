@@ -41,6 +41,7 @@ async def play(robot):
         keys = pygame.key.get_pressed()
 
         # Pygame doesn't let you do multiple inputs at the same time, so we should look into how to fix this
+        # It could also be because the speed is getting changed by multiplying by negative and its setting both parameters maybe idk i just got here
         if keys[pygame.K_w]:
             await robot.set_wheel_speeds(speed, speed)
         elif keys[pygame.K_s]:
