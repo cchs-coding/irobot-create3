@@ -4,10 +4,7 @@ from irobot_edu_sdk.backend.bluetooth import Bluetooth
 from irobot_edu_sdk.robots import event, hand_over, Color, Robot, Create3
 from irobot_edu_sdk.music import Note
 
-
 robot = Create3(Bluetooth("iRobot-880B6E68691240E6A18DAA"))
-
-#robot = Create3(Bluetooth())
 
 # Global Variables for roomba
 speed = 50
@@ -21,8 +18,7 @@ async def play(robot):
     clock = pygame.time.Clock()
     running = True
 
-    print("poop")
-    
+    print("Controls Inititated")
 
     while running:
         # poll for events
@@ -44,6 +40,7 @@ async def play(robot):
 
         keys = pygame.key.get_pressed()
 
+        # Pygame doesn't let you do multiple inputs at the same time, so we should look into how to fix this
         if keys[pygame.K_w]:
             await robot.set_wheel_speeds(speed, speed)
         elif keys[pygame.K_s]:
@@ -56,4 +53,3 @@ async def play(robot):
             await robot.set_wheel_speeds(0, 0)
 robot.play()
 pygame.quit()
-
