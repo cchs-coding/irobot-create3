@@ -40,19 +40,28 @@ async def play(robot):
         clock.tick(10)
 
         keys = pygame.key.get_pressed()
+
         joystick = pygame.joystick
 
-        if keys == True:
-            if keys[pygame.K_w]:
-                await robot.set_wheel_speeds(speed, speed)
-            if keys[pygame.K_s]:
-                await robot.set_wheel_speeds(speed * -1, speed * -1)
-            if keys[pygame.K_a]:
-                await robot.set_wheel_speeds(speed * -1, speed)
-            if keys[pygame.K_d]:
-                await robot.set_wheel_speeds(speed, speed * -1)
+        if keys[pygame.K_w] and keys[pygame.K_a]:
+            await robot.set_wheel_speeds(speed / 2, speed)
+        elif keys[pygame.K_w] and keys[pygame.K_d]:
+            await robot.set_wheel_speeds(speed, speed / 2)
+        elif keys[pygame.K_s] and keys[pygame.K_a]:
+            await robot.set_wheel_speeds(speed / -2, speed * -1)
+        elif keys[pygame.K_s] and keys[pygame.K_d]:
+            await robot.set_wheel_speeds(speed * -1, speed / -2)
+        elif keys[pygame.K_w]:
+            await robot.set_wheel_speeds(speed, speed)
+        elif keys[pygame.K_a]:
+            await robot.set_wheel_speeds(speed * -1, speed)
+        elif keys[pygame.K_d]:
+            await robot.set_wheel_speeds(speed, speed * -1)
+        elif keys[pygame.K_s]:
+            await robot.set_wheel_speeds(speed * -1, speed * -1)
         else:
             await robot.set_wheel_speeds(0, 0)
+
             
 robot.play()
 pygame.quit()
