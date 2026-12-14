@@ -4,6 +4,7 @@ from irobot_edu_sdk.backend.bluetooth import Bluetooth
 from irobot_edu_sdk.robots import event, hand_over, Color, Robot, Create3
 from irobot_edu_sdk.music import Note
 
+
 robot = Create3(Bluetooth("iRobot-880B6E68691240E6A18DAA"))
 
 # Global Variables for roomba
@@ -36,21 +37,22 @@ async def play(robot):
         # flip() the display to put your work on screen
         pygame.display.flip()
 
-        clock.tick(10)  # limits FPS to 60
+        clock.tick(10)
 
         keys = pygame.key.get_pressed()
+        joystick = pygame.joystick
 
-        # Pygame doesn't let you do multiple inputs at the same time, so we should look into how to fix this
-        # It could also be because the speed is getting changed by multiplying by negative and its setting both parameters maybe idk i just got here
-        if keys[pygame.K_w]:
-            await robot.set_wheel_speeds(speed, speed)
-        elif keys[pygame.K_s]:
-            await robot.set_wheel_speeds(speed * -1, speed * -1)
-        elif keys[pygame.K_a]:
-            await robot.set_wheel_speeds(speed * -1, speed)
-        elif keys[pygame.K_d]:
-            await robot.set_wheel_speeds(speed, speed * -1)
+        if keys == True:
+            if keys[pygame.K_w]:
+                await robot.set_wheel_speeds(speed, speed)
+            if keys[pygame.K_s]:
+                await robot.set_wheel_speeds(speed * -1, speed * -1)
+            if keys[pygame.K_a]:
+                await robot.set_wheel_speeds(speed * -1, speed)
+            if keys[pygame.K_d]:
+                await robot.set_wheel_speeds(speed, speed * -1)
         else:
             await robot.set_wheel_speeds(0, 0)
+            
 robot.play()
 pygame.quit()
