@@ -1,6 +1,10 @@
 # Example file showing a basic pygame "game loop"
 import pygame
+from irobot_edu_sdk.backend.bluetooth import Bluetooth
+from irobot_edu_sdk.robots import event, hand_over, Color, Robot, Create3
+from irobot_edu_sdk.music import Note
 
+robot = Create3(Bluetooth("iRobot-880B6E68691240E6A18DAA"))
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
