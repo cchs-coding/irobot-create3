@@ -61,16 +61,29 @@ while running:
     # get_axis returns an integer
     # Axis zero is x axis of left stick: -1 is left and +1 is right
 
-    axis0 = str(joystick.get_axis(0))
-    axis1 = str(joystick.get_axis(1))
-    axis2 = str(joystick.get_axis(2))
-    axis3 = str(joystick.get_axis(3))
+    axis0 = joystick.get_axis(0)
+    axis1 = joystick.get_axis(1)
+    axis2 = joystick.get_axis(2)
+    axis3 = joystick.get_axis(3)
 
     LeftX = font.render(str(axis0), True, (255, 255, 255), (0, 0, 128))
     LeftY = font.render(str(axis1), True, (255, 255, 255), (0, 0, 128))
     RightX = font.render(str(axis2), True, (255, 255, 255), (0, 0, 128))
     RightY = font.render(str(axis3), True, (255, 255, 255), (0, 0, 128))
+    
+    clock.tick(10)
 
+    sticks = pygame.joystick.get_pressed()
+
+    leftWheel += axis0
+    rightWheel += axis1
+    leftW1heel += axis2 # speed * -1
+    rightWheel += axis3 # speed * -1
+    leftWheel /= 2
+    rightWheel /= 2
+
+    # await robot.set_wheel_speeds(leftWheel, rightWheel)
+        
     # print("Left x axis: " + str(joystick.get_axis(0)))
 
     # print("Left y axis: " + str(joystick.get_axis(1)))
