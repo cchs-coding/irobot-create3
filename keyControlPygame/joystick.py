@@ -62,8 +62,6 @@ async def play(robot):
         leftWheel = 0
         rightWheel = 0
 
-        print("yes")
-
         # RENDER YOUR GAME HERE
 
         screen.blit(LeftX, text_rect0)
@@ -85,12 +83,13 @@ async def play(robot):
         axis2 = joystick.get_axis(2)
         axis3 = joystick.get_axis(3)
         
-        leftWheel += axis0 * 50 
-        rightWheel += axis1 * 50
-        leftWheel += axis2 * 50 # speed * -1
-        rightWheel += axis3 * 50 # speed * -1
-        leftWheel /= 2
-        rightWheel /= 2
+        leftWheel += axis1 * -50 
+        rightWheel += axis1 * -50
+        if axis0 > float(0):
+            rightWheel /= 2
+        if axis0 < float(0):
+            leftWheel /= 2
+        
 
         await robot.set_wheel_speeds(leftWheel, rightWheel)
 
