@@ -61,10 +61,10 @@ while running:
     # get_axis returns an integer
     # Axis zero is x axis of left stick: -1 is left and +1 is right
 
-    axis0 = str(joystick.get_axis(0))
-    axis1 = str(joystick.get_axis(1))
-    axis2 = str(joystick.get_axis(2))
-    axis3 = str(joystick.get_axis(3))
+    axis0 = joystick.get_axis(0)
+    axis1 = joystick.get_axis(1)
+    axis2 = joystick.get_axis(2)
+    axis3 = joystick.get_axis(3)
 
     LeftX = font.render(str(axis0), True, (255, 255, 255), (0, 0, 128))
     LeftY = font.render(str(axis1), True, (255, 255, 255), (0, 0, 128))

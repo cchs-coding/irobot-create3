@@ -7,15 +7,18 @@ from irobot_edu_sdk.music import Note
 
 robot = Create3(Bluetooth("iRobot-880B6E68691240E6A18DAA"))
 
-# Global Variable for left wheel and right wheel, and speed
-leftWheel = 0
-rightWheel = 0
-
-speed = 50
 
 @event(robot.when_play)
 async def play(robot):
 
+
+    print("Yes")
+    # Global Variable for left wheel and right wheel, and speed
+    leftWheel = 0
+    rightWheel = 0
+
+    speed = 50
+    
     # pygame setup
     pygame.init()
     screen = pygame.display.set_mode((1280, 720))
@@ -56,6 +59,8 @@ async def play(robot):
             rightWheel /= 2
 
         await robot.set_wheel_speeds(leftWheel, rightWheel)
+        leftWheel = 0
+        rightWheel = 0
             
     # Old method of using a ton of IF statements to check for each type of key press
 
