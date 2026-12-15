@@ -70,7 +70,20 @@ while running:
     LeftY = font.render(str(axis1), True, (255, 255, 255), (0, 0, 128))
     RightX = font.render(str(axis2), True, (255, 255, 255), (0, 0, 128))
     RightY = font.render(str(axis3), True, (255, 255, 255), (0, 0, 128))
+    
+    clock.tick(10)
 
+    sticks = pygame.joystick.get_pressed()
+
+    leftWheel += axis0
+    rightWheel += axis1
+    leftW1heel += axis2 # speed * -1
+    rightWheel += axis3 # speed * -1
+    leftWheel /= 2
+    rightWheel /= 2
+
+    # await robot.set_wheel_speeds(leftWheel, rightWheel)
+        
     # print("Left x axis: " + str(joystick.get_axis(0)))
 
     # print("Left y axis: " + str(joystick.get_axis(1)))
