@@ -16,33 +16,17 @@ async def play(robot):
     running = True
 
     pygame.joystick.init()
-    joysticks = [pygame.joystick.Joystick(x) for x in range(pygame.joystick.get_count())]
 
     print("Controls Inititated")
 
     # Initilizes controller connected to computer. Must be a range from 0 to joystick.get_count() - 1
     joystick = pygame.joystick.Joystick(0)
 
-
-    # Puts a font
-    font = pygame.font.Font(None, 36)
-
     # Variables for axis to set to labels
     axis0 = 0
     axis1 = 0
     axis2 = 0
     axis3 = 0
-
-    LeftX = font.render(str(axis0), True, (255, 255, 255), (0, 0, 128))
-    LeftY = font.render(str(axis1), True, (255, 255, 255), (0, 0, 128))
-    RightX = font.render(str(axis2), True, (255, 255, 255), (0, 0, 128))
-    RightY = font.render(str(axis3), True, (255, 255, 255), (0, 0, 128))
-
-    text_rect0 = LeftX.get_rect(center=(300, 200))
-    text_rect1 = LeftY.get_rect(center=(600, 200))
-    text_rect2 = RightX.get_rect(center=(300, 400))
-    text_rect3 = RightY.get_rect(center=(600, 400))
-
 
     while running:
     # poll for events
@@ -53,14 +37,6 @@ async def play(robot):
 
             # fill the screen with a color to wipe away anything from last frame
         screen.fill("white")
-
-        # RENDER YOUR GAME HERE
-
-        screen.blit(LeftX, text_rect0)
-        screen.blit(LeftY, text_rect1)
-        screen.blit(RightX, text_rect2)
-        screen.blit(RightY, text_rect3)
-
 
         # flip() the display to put your work on screen
         pygame.display.flip()
@@ -74,12 +50,7 @@ async def play(robot):
         axis1 = joystick.get_axis(1)
         axis2 = joystick.get_axis(2)
         axis3 = joystick.get_axis(3)
-
-        LeftX = font.render(str(axis0), True, (255, 255, 255), (0, 0, 128))
-        LeftY = font.render(str(axis1), True, (255, 255, 255), (0, 0, 128))
-        RightX = font.render(str(axis2), True, (255, 255, 255), (0, 0, 128))
-        RightY = font.render(str(axis3), True, (255, 255, 255), (0, 0, 128))
-
+        
         leftWheel += axis0 * 50 
         rightWheel += axis1 * 50
         leftW1heel += axis2 * 50 # speed * -1
