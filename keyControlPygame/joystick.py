@@ -75,8 +75,6 @@ async def play(robot):
     LeftY = font.render(str(axis1), True, (255, 255, 255), (0, 0, 128))
     RightX = font.render(str(axis2), True, (255, 255, 255), (0, 0, 128))
     RightY = font.render(str(axis3), True, (255, 255, 255), (0, 0, 128))
-    
-    sticks = pygame.joystick.get_pressed()
 
     leftWheel += axis0
     rightWheel += axis1
