@@ -18,31 +18,22 @@ async def play(robot):
     #speed = 50
 
     pygame.joystick.init()
-<<<<<<< HEAD
     #joysticks = [pygame.joystick.Joystick(x) for x in range(pygame.joystick.get_count())]
-=======
-
-    print("Controls Inititated")
->>>>>>> fd2efc8d90f8840e98f0da90e4946c978db8a671
 
     # Initilizes controller connected to computer. Must be a range from 0 to joystick.get_count() - 1
     joystick = pygame.joystick.Joystick(0)
 
-<<<<<<< HEAD
     print("Controls Inititated")
 
     # Puts a font
     font = pygame.font.Font(None, 36)
 
-=======
->>>>>>> fd2efc8d90f8840e98f0da90e4946c978db8a671
     # Variables for axis to set to labels
     axis0 = 0
     axis1 = 0
     axis2 = 0
     axis3 = 0
 
-<<<<<<< HEAD
     LeftX = font.render(str(axis0), True, (255, 255, 255), (0, 0, 128))
     LeftY = font.render(str(axis1), True, (255, 255, 255), (0, 0, 128))
     RightX = font.render(str(axis2), True, (255, 255, 255), (0, 0, 128))
@@ -57,8 +48,6 @@ async def play(robot):
     leftWheel = 0
     rightWheel = 0
 
-=======
->>>>>>> fd2efc8d90f8840e98f0da90e4946c978db8a671
     while running:
     # poll for events
         # pygame.QUIT event means the user clicked X to close your window
@@ -69,7 +58,6 @@ async def play(robot):
             # fill the screen with a color to wipe away anything from last frame
         screen.fill("white")
 
-<<<<<<< HEAD
         # Global Variable for left wheel and right wheel, and speed
         leftWheel = 0
         rightWheel = 0
@@ -84,8 +72,6 @@ async def play(robot):
         screen.blit(RightY, text_rect3)
 
 
-=======
->>>>>>> fd2efc8d90f8840e98f0da90e4946c978db8a671
         # flip() the display to put your work on screen
         pygame.display.flip()
 
