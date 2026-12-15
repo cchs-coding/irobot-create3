@@ -14,15 +14,16 @@ async def play(robot):
     screen = pygame.display.set_mode((1280, 720))
     clock = pygame.time.Clock()
     running = True
+    
+    #speed = 50
 
     pygame.joystick.init()
-    joysticks = [pygame.joystick.Joystick(x) for x in range(pygame.joystick.get_count())]
-
-    print("Controls Inititated")
+    #joysticks = [pygame.joystick.Joystick(x) for x in range(pygame.joystick.get_count())]
 
     # Initilizes controller connected to computer. Must be a range from 0 to joystick.get_count() - 1
     joystick = pygame.joystick.Joystick(0)
 
+    print("Controls Inititated")
 
     # Puts a font
     font = pygame.font.Font(None, 36)
@@ -43,6 +44,9 @@ async def play(robot):
     text_rect2 = RightX.get_rect(center=(300, 400))
     text_rect3 = RightY.get_rect(center=(600, 400))
 
+    # Global Variable for left wheel and right wheel, and speed
+    leftWheel = 0
+    rightWheel = 0
 
     while running:
     # poll for events
@@ -53,6 +57,12 @@ async def play(robot):
 
             # fill the screen with a color to wipe away anything from last frame
         screen.fill("white")
+
+        # Global Variable for left wheel and right wheel, and speed
+        leftWheel = 0
+        rightWheel = 0
+
+        print("yes")
 
         # RENDER YOUR GAME HERE
 
@@ -82,7 +92,7 @@ async def play(robot):
 
         leftWheel += axis0 * 50 
         rightWheel += axis1 * 50
-        leftW1heel += axis2 * 50 # speed * -1
+        leftWheel += axis2 * 50 # speed * -1
         rightWheel += axis3 * 50 # speed * -1
         leftWheel /= 2
         rightWheel /= 2
