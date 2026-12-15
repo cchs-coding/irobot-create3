@@ -39,8 +39,9 @@ text_rect1 = LeftY.get_rect(center=(600, 200))
 text_rect2 = RightX.get_rect(center=(300, 400))
 text_rect3 = RightY.get_rect(center=(600, 400))
 
-while running:
-    # poll for events
+@event(robot.when_play)
+async def play(robot):
+# poll for events
     # pygame.QUIT event means the user clicked X to close your window
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -60,7 +61,7 @@ while running:
     # flip() the display to put your work on screen
     pygame.display.flip()
 
-    clock.tick(60)
+    clock.tick(10)
 
     # get_axis returns an integer
     # Axis zero is x axis of left stick: -1 is left and +1 is right
@@ -75,8 +76,6 @@ while running:
     RightX = font.render(str(axis2), True, (255, 255, 255), (0, 0, 128))
     RightY = font.render(str(axis3), True, (255, 255, 255), (0, 0, 128))
     
-    clock.tick(10)
-
     sticks = pygame.joystick.get_pressed()
 
     leftWheel += axis0
@@ -96,4 +95,6 @@ while running:
 
     # print("Right y axis: " + str(joystick.get_axis(3)))
 
+            
+robot.play()
 pygame.quit()
