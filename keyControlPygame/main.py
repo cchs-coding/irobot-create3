@@ -11,8 +11,6 @@ robot = Create3(Bluetooth("iRobot-880B6E68691240E6A18DAA"))
 @event(robot.when_play)
 async def play(robot):
 
-
-    print("Yes")
     # Global Variable for left wheel and right wheel, and speed
     leftWheel = 0
     rightWheel = 0
